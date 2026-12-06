@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROADGUARD</title>
+<link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app">
+
+  <nav class="side" aria-label="Navigation principale">
+    <div class="brand"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="ROADGUARD"></div>
+    <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Accueil</span></button>
+    <button data-go="analyse"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Analyser</span></button>
+    <button data-go="dataset"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Dataset</span></button>
+    <button data-go="train"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><span>Entraînement</span></button>
+    <button data-go="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Statistiques</span></button>
+    <button data-go="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Historique</span></button>
+    <div class="ver">Version 3 : choix des classes</div>
+  </nav>
+
+  <main class="stage">
+    <div class="demo-bar" id="demo-bar" hidden>Modèle de démonstration (images synthétiques) : va dans <b>Dataset</b> puis <b>Entraînement</b> pour utiliser tes vraies données.</div>
+
+    <!-- ACCUEIL -->
+    <section class="view on" id="v-home">
+      <div class="home">
+        <img class="home-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo ROADGUARD">
+        <div class="home-right">
+          <h1>Des routes plus sûres pour tous</h1>
+          <p>Importe la photo d'une route, ou tout un dataset : ROADGUARD reconnaît une route normale, un nid-de-poule ou une fissure.</p>
+          <div class="tiles">
+            <button class="tile y" data-go="analyse"><b>Analyser une photo</b><small>Obtenir la classe et le score</small></button>
+            <button class="tile" data-go="dataset"><b>Explorer le dataset</b><small>Compter et visualiser les images</small></button>
+            <button class="tile" data-go="train"><b>Entraîner le modèle</b><small>Comparer KNN, Tree, Bayes</small></button>
+            <button class="tile" data-go="stats"><b>Voir les statistiques</b><small>Scores et matrice</small></button>
+          </div>
+        </div>
+      </div>
+      <p class="note">ROADGUARD classe l'état visuel apparent de la chaussée. Il ne remplace pas une expertise technique.</p>
+    </section>
+
+    <!-- ANALYSER -->
+    <section class="view" id="v-analyse">
+      <header class="vh"><h2>Analyser une photo</h2><p>JPG, JPEG ou PNG. Tu peux en choisir plusieurs.</p></header>
+      <div class="two">
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Zone d'importation">
+          <img id="preview" alt="" hidden>
+          <div class="hint" id="hint"><svg viewBox="0 0 64 64" width="60" height="60"><path d="M32 44V16M20 28l12-12 12 12M10 46v8h44v-8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Glisse une photo ici</p></div>
+          <div class="scan" id="scan" hidden><span></span><p>Analyse en cours…</p></div>
+          <div class="count" id="count" hidden></div>
+        </div>
+        <div class="side-panel">
+          <div id="res-empty" class="empty">Le résultat s'affichera ici.</div>
+          <div id="result" hidden>
+            <div class="verdict" id="verdict"></div>
+            <ul class="bars" id="bars"></ul>
+          </div>
+          <ul class="batch" id="batch" hidden></ul>
+          <p class="error" id="error" role="alert" hidden></p>
+        </div>
+      </div>
+      <input type="file" id="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+      <footer class="bar">
+        <button class="btn y" id="btn-import">Importer une photo</button>
+        <button class="btn k" id="btn-analyse" disabled>Analyser l'image</button>
+        <button class="btn" id="btn-clear" disabled>Effacer l'image</button>
+      </footer>
+    </section>
+
+    <!-- DATASET -->
+    <section class="view" id="v-dataset">
+      <header class="vh"><h2>Dataset</h2><p>Indique le dossier du dataset (ou importe le ZIP), puis choisis la classe de chaque dossier.</p></header>
+      <div class="pathrow">
+        <input id="ds-path" type="text" placeholder="Exemple : C:\Users\toi\Downloads\BD-PaveSurface" aria-label="Chemin du dataset">
+        <button class="btn y" id="btn-ds">Analyser le dataset</button>
+        <button class="btn" id="btn-zip">Importer un ZIP</button>
+        <input type="file" id="zip" accept=".zip" hidden>
+      </div>
+      <p class="error" id="ds-error" role="alert" hidden></p>
+      <p class="info" id="ds-info" hidden></p>
+      <div class="ds-body" id="ds-body" hidden>
+        <div class="ds-left">
+          <div class="kpis" id="kpis"></div>
+          <h3>Images originales par classe</h3>
+          <ul class="bars" id="ds-bars"></ul>
+          <ul class="warns" id="ds-warns"></ul>
+          <h3>Dossiers trouvés <span>choisis la classe de chacun</span></h3>
+          <div class="table-wrap"><table id="ds-folders"></table></div>
+          <button class="btn y" id="btn-apply">Appliquer et recompter</button>
+          <button class="btn k" data-go="train">Passer à l'entraînement</button>
+        </div>
+        <div class="ds-right" id="ds-samples"></div>
+      </div>
+      <div class="empty big" id="ds-empty">Aucun dataset analysé pour l'instant.</div>
+    </section>
+
+    <!-- ENTRAINEMENT -->
+    <section class="view" id="v-train">
+      <header class="vh"><h2>Entraînement</h2><p>Extraction HOG + histogramme, puis comparaison de KNN, Decision Tree et Naive Bayes.</p></header>
+      <div class="two">
+        <div class="form">
+          <label>Dossier du dataset<input id="tr-path" type="text" placeholder="Même chemin que dans la page Dataset"></label>
+          <label>Images par classe (0 = toutes)<input id="tr-max" type="number" min="0" value="0"></label>
+          <label class="chk"><input id="tr-aug" type="checkbox"> Inclure les images augmentées (déconseillé)</label>
+          <button class="btn y" id="btn-train">Lancer l'entraînement</button>
+          <p class="error" id="tr-error" role="alert" hidden></p>
+        </div>
+        <div class="side-panel">
+          <div class="progress" id="prog" hidden><div id="prog-fill"></div></div>
+          <p class="step" id="tr-step">En attente.</p>
+          <div class="table-wrap"><table id="tr-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTIQUES -->
+    <section class="view" id="v-stats">
+      <header class="vh"><h2>Statistiques</h2><p id="model-line"></p></header>
+      <div class="three">
+        <div><h3>Photos analysées <span id="total"></span></h3><ul class="bars" id="count-bars"></ul></div>
+        <div><h3>Performances (jeu de test)</h3><div class="table-wrap"><table id="perf"></table></div></div>
+        <div><h3>Matrice de confusion</h3><img class="cm" id="cm" src="/model/confusion_matrix.png" alt="Matrice de confusion"></div>
+      </div>
+    </section>
+
+    <!-- HISTORIQUE -->
+    <section class="view" id="v-history">
+      <header class="vh row"><div><h2>Historique</h2><p>Les dernières photos analysées.</p></div><button class="btn small" id="btn-purge">Vider l'historique</button></header>
+      <div class="hist-grid" id="hist-grid"></div>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

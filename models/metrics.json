@@ -1,0 +1,85 @@
+{
+  "best_model": "Decision Tree",
+  "demo": false,
+  "source": "C:\\Users\\SOSORDINATEUR\\Downloads\\roadguard\\roadguard_Ap\\data\\roadguard_dataset (1)",
+  "n_samples": 2411,
+  "split": {
+    "train": 1687,
+    "val": 362,
+    "test": 362
+  },
+  "results": {
+    "KNN": {
+      "validation": {
+        "accuracy": 0.638121546961326,
+        "precision": 0.6995858272091319,
+        "recall": 0.6685271846868805,
+        "f1": 0.654643444110051
+      },
+      "test": {
+        "accuracy": 0.6519337016574586,
+        "precision": 0.7079124579124579,
+        "recall": 0.6881582592382243,
+        "f1": 0.6703050321150452
+      },
+      "train_seconds": 2.76
+    },
+    "Decision Tree": {
+      "validation": {
+        "accuracy": 0.7928176795580111,
+        "precision": 0.7486251333825823,
+        "recall": 0.743290760781255,
+        "f1": 0.7458661557022213
+      },
+      "test": {
+        "accuracy": 0.7016574585635359,
+        "precision": 0.672701805353808,
+        "recall": 0.6739456889000125,
+        "f1": 0.6717108977978543
+      },
+      "train_seconds": 4.4
+    },
+    "Naive Bayes": {
+      "validation": {
+        "accuracy": 0.6657458563535912,
+        "precision": 0.7305951445409322,
+        "recall": 0.779327938643528,
+        "f1": 0.7107390040549054
+      },
+      "test": {
+        "accuracy": 0.6712707182320442,
+        "precision": 0.7247745813653929,
+        "recall": 0.7532892238811398,
+        "f1": 0.7086733278270027
+      },
+      "train_seconds": 1.05
+    }
+  },
+  "confusion_matrix": [
+    [
+      39,
+      0,
+      0
+    ],
+    [
+      0,
+      199,
+      63
+    ],
+    [
+      0,
+      45,
+      16
+    ]
+  ],
+  "classes": [
+    "Good",
+    "Pothole",
+    "Crack"
+  ],
+  "labels_fr": {
+    "Good": "Route normale",
+    "Pothole": "Nid-de-poule",
+    "Crack": "Fissure"
+  }
+}
