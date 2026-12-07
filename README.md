@@ -1,35 +1,289 @@
-# ROADGUARD – Des routes plus sûres pour tous
+# ROADGUARD – Intelligent Road Damage Detection
 
-Application web (Flask) qui classe l'état d'une route : **Good** (route normale), **Pothole** (nid-de-poule), **Crack** (fissure).
-Pipeline : redimensionnement 128×128 → HOG + histogramme HSV → KNN / Decision Tree / Naive Bayes.
+**An AI-powered web application for visual road condition classification.**
 
-## Lancer
+ROADGUARD is a Python-based web application designed to analyze road images and classify their visible condition into three categories:
+
+- **Good** – Normal road surface
+- **Pothole** – Road surface with potholes
+- **Crack** – Road surface with visible cracks
+
+The application combines image processing, machine learning and a Flask web interface to provide an accessible road analysis solution.
+
+---
+
+## Application Screenshots
+
+<p align="center">
+  <img src="screenshots/homepage.png" width="85%" alt="ROADGUARD Homepage">
+  <br>
+  <strong>Homepage</strong>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="screenshots/dataset.png" width="85%" alt="ROADGUARD Dataset">
+  <br>
+  <strong>Dataset</strong>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="screenshots/analysis.png" width="85%" alt="ROADGUARD Analysis">
+  <br>
+  <strong>Analysis</strong>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="screenshots/statistics.png" width="85%" alt="ROADGUARD Statistics">
+  <br>
+  <strong>Statistics</strong>
+</p>
+
+---
+
+## Key Features
+
+- **Road Image Classification:** Classifies road images into Good, Pothole and Crack.
+- **Dataset Analysis:** Analyzes image folders, formats, sizes and class distribution.
+- **Dataset Import:** Supports importing datasets through ZIP archives.
+- **Model Training:** Trains and compares three machine learning algorithms.
+- **Performance Evaluation:** Displays model metrics and a confusion matrix.
+- **Prediction History:** Stores and displays previous analyses.
+- **Interactive Dashboard:** Provides statistics and access to application features.
+
+---
+
+## Machine Learning Pipeline
+
+ROADGUARD uses a feature-based image classification pipeline.
+
+```text
+Road Image
+    |
+    v
+Image Preprocessing
+    |
+    v
+Resize to 128 × 128
+    |
+    v
+Feature Extraction
+    |
+    +----------------------+
+    |                      |
+    v                      v
+HOG Features         HSV Histogram
+    |                      |
+    +----------+-----------+
+               |
+               v
+       Feature Concatenation
+               |
+               v
+       Machine Learning
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+      KNN  Decision   Naive
+             Tree     Bayes
+               |
+               v
+      Road Condition Class
+               |
+               v
+       Prediction Result
+```
+
+### Feature Extraction
+
+- **HOG (Histogram of Oriented Gradients):** Captures road surface structures, edges and texture information.
+- **HSV Color Histogram:** Extracts color distribution information from road images.
+- **Feature Combination:** Combines both feature representations into a single feature vector.
+
+### Models Compared
+
+| Algorithm | Description |
+|---|---|
+| KNN | Classification based on nearest neighbors |
+| Decision Tree | Tree-based classification |
+| Gaussian Naive Bayes | Probabilistic classification |
+
+The selected model is determined using the validation Macro F1-score.
+
+---
+
+## Dataset
+
+ROADGUARD supports the **BD-PaveSurface** dataset.
+
+The dataset analysis module provides:
+
+- Number of images per class
+- Image dimensions and formats
+- Dataset size
+- Sample image visualization
+- Dataset structure validation
+- Class mapping when folder names differ from the expected labels
+
+### Dataset Splitting
+
+The dataset is divided into three subsets:
+
+| Subset | Percentage |
+|---|---:|
+| Training | 70% |
+| Validation | 15% |
+| Testing | 15% |
+
+Augmented or preprocessed image folders are excluded to reduce the risk of data leakage.
+
+---
+
+## Model Evaluation
+
+The application compares the three algorithms and provides evaluation metrics, including:
+
+- Accuracy
+- Precision
+- Recall
+- Macro F1-score
+- Confusion Matrix
+- Training time
+
+The best model is selected based on validation performance.
+
+---
+
+## Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | Flask |
+| Image Processing | OpenCV, scikit-image |
+| Machine Learning | scikit-learn |
+| Numerical Computing | NumPy |
+| Model Persistence | Joblib |
+| Database | SQLite |
+| Frontend | HTML, CSS, JavaScript |
+
+---
+
+## Installation and Execution
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Ameni-Rattouli/Roadguard_App.git
+cd Roadguard_App
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the environment
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
 ```bash
 pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
 python app.py
 ```
-Puis ouvre http://127.0.0.1:5000
 
-## Pages de l'application
-- **Accueil** : accès rapide.
-- **Analyser** : une ou plusieurs photos, classe + score.
-- **Dataset** : indique le dossier (ou importe le ZIP) → nombre d'images par classe, taille, formats, exemples, avertissements.
-- **Entraînement** : lance l'extraction + la comparaison des 3 modèles, avec barre de progression. Le meilleur modèle devient actif.
-- **Statistiques** : photos analysées, scores des modèles, matrice de confusion.
-- **Historique** : photos déjà analysées.
+Open your browser:
 
-## Utiliser le dataset BD-PaveSurface
-1. Télécharge et dézippe le dataset.
-2. Page **Dataset** : colle le chemin du dossier (ex. `C:\Users\toi\Downloads\BD-PaveSurface`) puis « Analyser le dataset ».
-3. Page **Entraînement** : « Lancer l'entraînement ». Pour un test rapide, mets 300 dans « Images par classe ».
+[http://127.0.0.1:5000](http://127.0.0.1:5000)
 
-Si les dossiers du dataset n'ont pas les noms Good / Pothole / Crack, la page Dataset liste les dossiers trouvés et te laisse choisir la classe de chacun (Route normale, Nid-de-poule, Fissure ou Ignorer).
+---
 
-Les dossiers d'images augmentées ou prétraitées sont ignorés (pas de fuite de données). Séparation 70 % / 15 % / 15 %.
+## Training with a Custom Dataset
 
-En ligne de commande : `python -m ml.train --data chemin/du/dataset`
+1. Download and extract the BD-PaveSurface dataset.
+2. Open the **Dataset** page.
+3. Enter the dataset folder path or import a ZIP archive.
+4. Analyze the dataset and map folders to the corresponding classes.
+5. Open the **Training** page.
+6. Start the training process.
 
-## Structure
-`app.py` (backend) · `ml/features.py` (HOG + couleurs) · `ml/dataset.py` (analyse du dataset) · `ml/train.py` (entraînement) · `templates/` + `static/` (interface)
+For a quick test, you can limit the number of images per class.
 
-ROADGUARD classe l'état visuel apparent de la chaussée ; il ne remplace pas une expertise technique.
+You can also train directly from the command line:
+
+```bash
+python -m ml.train --data path/to/dataset
+```
+
+---
+
+## Project Structure
+
+```text
+Roadguard_App/
+│
+├── app.py
+├── ml/
+│   ├── features.py
+│   ├── dataset.py
+│   └── train.py
+│
+├── models/
+│   ├── model.joblib
+│   ├── metrics.json
+│   └── confusion_matrix.png
+│
+├── templates/
+├── static/
+├── screenshots/
+│   ├── homepage.png
+│   ├── dataset.png
+│   ├── analysis.png
+│   └── statistics.png
+│
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Limitations and Future Improvements
+
+ROADGUARD focuses on visual road surface classification. Its predictions should not be considered a substitute for professional road inspection.
+
+Potential improvements include:
+
+- Deep learning approaches such as CNNs and Vision Transformers.
+- Object detection and road damage localization.
+- Damage severity estimation.
+- Geographical road damage mapping.
+- Deployment and evaluation using real-world road inspection data.
+
+---
+
+## Author
+
+**Ameni Rattouli**
+
+
+---
+
+*ROADGUARD – Towards safer roads through Artificial Intelligence.*
