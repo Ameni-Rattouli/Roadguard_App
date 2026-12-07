@@ -35,6 +35,41 @@ The application combines image processing, machine learning and a Flask web inte
 ### 4. Statistics
 
 \<p align="center">   \<img src="screenshots/statistique.png" width="85%" alt="ROADGUARD Statistics">   \<br>   \<strong>Statistics\</strong> \</p>
+## Application Screenshots
+
+### 1. Homepage
+
+\<p align="center">
+&#x20; \<img src="screenshots/Home%20Page.png" width="85%" alt="ROADGUARD Homepage">
+&#x20; \<br>
+&#x20; \<strong>Homepage\</strong>
+\</p>
+
+\<br>\<br>
+
+### 2. Dataset
+
+\<p align="center">
+&#x20; \<img src="screenshots/Dataset.png" width="85%" alt="ROADGUARD Dataset">
+&#x20; \<br>
+&#x20; \<strong>Dataset\</strong>
+\</p>
+
+\<br>\<br>
+
+### 3. Analysis
+
+\<p align="center">   \<img src="screenshots/Analyse.png" width="85%" alt="ROADGUARD Analysis">   \<br>   \<strong>Analysis\</strong> \</p>
+
+\<br>\<br>
+
+### 4. Statistics
+
+\<p align="center">
+&#x20; \<img src="screenshots/statistique.png" width="85%" alt="ROADGUARD Statistics">
+&#x20; \<br>
+&#x20; \<strong>Statistics\</strong>
+\</p>
 
 ---
 
