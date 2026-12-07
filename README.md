@@ -16,60 +16,27 @@ The application combines image processing, machine learning and a Flask web inte
 
 ### 1. Homepage
 
-\<p align="center">   \<img src="screenshots/Home%20Page.png" width="85%" alt="ROADGUARD Homepage">   \<br>   \<strong>Homepage\</strong> \</p>
-
-\<br>
-
-### 2. Dataset
-
-\<p align="center">   \<img src="screenshots/Dataset.png" width="85%" alt="ROADGUARD Dataset">   \<br>   \<strong>Dataset\</strong> \</p>
-
-\<br>
-
-### 3. Analysis
-
-\<p align="center">   \<img src="screenshots/Analyse.png" width="85%" alt="ROADGUARD Analysis">   \<br>   \<strong>Analysis\</strong> \</p>
-
-\<br>
-
-### 4. Statistics
-
-\<p align="center">   \<img src="screenshots/statistique.png" width="85%" alt="ROADGUARD Statistics">   \<br>   \<strong>Statistics\</strong> \</p>
-## Application Screenshots
-
-### 1. Homepage
-
-\<p align="center">
-&#x20; \<img src="screenshots/Home%20Page.png" width="85%" alt="ROADGUARD Homepage">
-&#x20; \<br>
-&#x20; \<strong>Homepage\</strong>
-\</p>
-
-\<br>\<br>
+<p align="center">
+  <img src="./screenshots/Home%20Page.png" width="85%" alt="ROADGUARD Homepage">
+</p>
 
 ### 2. Dataset
 
-\<p align="center">
-&#x20; \<img src="screenshots/Dataset.png" width="85%" alt="ROADGUARD Dataset">
-&#x20; \<br>
-&#x20; \<strong>Dataset\</strong>
-\</p>
-
-\<br>\<br>
+<p align="center">
+  <img src="./screenshots/Dataset.png" width="85%" alt="ROADGUARD Dataset">
+</p>
 
 ### 3. Analysis
 
-\<p align="center">   \<img src="screenshots/Analyse.png" width="85%" alt="ROADGUARD Analysis">   \<br>   \<strong>Analysis\</strong> \</p>
-
-\<br>\<br>
+<p align="center">
+  <img src="./screenshots/Analyse.png" width="85%" alt="ROADGUARD Analysis">
+</p>
 
 ### 4. Statistics
 
-\<p align="center">
-&#x20; \<img src="screenshots/statistique.png" width="85%" alt="ROADGUARD Statistics">
-&#x20; \<br>
-&#x20; \<strong>Statistics\</strong>
-\</p>
+<p align="center">
+  <img src="./screenshots/statistique.png" width="85%" alt="ROADGUARD Statistics">
+</p>
 
 ---
 
@@ -109,19 +76,19 @@ HOG Features         HSV Histogram
     +----------+-----------+
                |
                v
-      Feature Concatenation
+     Feature Concatenation
                |
                v
-       Machine Learning
+      Machine Learning
                |
-       +-------+--------+
-       |       |        |
-       v       v        v
-      KNN  Decision   Naive
-             Tree     Bayes
+      +--------+--------+
+      |        |        |
+      v        v        v
+     KNN   Decision   Naive
+            Tree      Bayes
                |
                v
-      Road Condition Class
+     Road Condition Class
                |
                v
        Prediction Result
@@ -135,11 +102,11 @@ HOG Features         HSV Histogram
 
 ### Models Compared
 
-| Algorithm            | Description                               |
-| -------------------- | ----------------------------------------- |
-| KNN                  | Classification based on nearest neighbors |
-| Decision Tree        | Tree-based classification                 |
-| Gaussian Naive Bayes | Probabilistic classification              |
+| Algorithm | Description |
+|---|---|
+| KNN | Classification based on nearest neighbors |
+| Decision Tree | Tree-based classification |
+| Gaussian Naive Bayes | Probabilistic classification |
 
 The selected model is determined using the validation Macro F1-score.
 
@@ -160,13 +127,11 @@ The dataset analysis module provides:
 
 ### Dataset Splitting
 
-The dataset is divided into three subsets:
-
-| Subset     | Percentage |
-| ---------- | ---------: |
-| Training   |        70% |
-| Validation |        15% |
-| Testing    |        15% |
+| Subset | Percentage |
+|---|---:|
+| Training | 70% |
+| Validation | 15% |
+| Testing | 15% |
 
 Augmented or preprocessed image folders are excluded to reduce the risk of data leakage.
 
@@ -189,16 +154,16 @@ The best model is selected based on validation performance.
 
 ## Technologies Used
 
-| Category             | Technologies          |
-| -------------------- | --------------------- |
-| Programming Language | Python                |
-| Backend              | Flask                 |
-| Image Processing     | OpenCV, scikit-image  |
-| Machine Learning     | scikit-learn          |
-| Numerical Computing  | NumPy                 |
-| Model Persistence    | Joblib                |
-| Database             | SQLite                |
-| Frontend             | HTML, CSS, JavaScript |
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | Flask |
+| Image Processing | OpenCV, scikit-image |
+| Machine Learning | scikit-learn |
+| Numerical Computing | NumPy |
+| Model Persistence | Joblib |
+| Database | SQLite |
+| Frontend | HTML, CSS, JavaScript |
 
 ---
 
@@ -239,7 +204,7 @@ python app.py
 
 Open your browser:
 
-[http://127.0.0.1:5000](http://127.0.0.1:5000)
+http://127.0.0.1:5000
 
 ---
 
